@@ -1,84 +1,113 @@
-# Thindam Kirana — Open Source Monorepo
+# Thindaam Kirana — Multi-Store + Warehouse/Darkstore + Billing + Employee Roles
 
-**Thindam Kirana** is an **open-source rural & semi-urban Kirana store management platform**.  
-This monorepo contains **Backend (NestJS)**, **Web App (Next.js SSR)**, and **Mobile App (React Native)** along with shared packages for types, utilities, and UI components.
-
----
-
-## 📦 Monorepo Structure
-
-
-thindam-kirana/
-│
-├── apps/
-│ ├── backend/ # NestJS API (Inventory, Billing, Delivery, Reports)
-│ ├── web/ # Next.js SSR web app (Admin, Store Listing, Dashboard)
-│ └── mobile/ # React Native app (Customer, Store Owner, Delivery Agent)
-│
-├── packages/
-│ ├── shared/ # Shared utilities, constants
-│ ├── types/ # Shared TypeScript types for API & UI
-│ └── ui/ # Shared React UI components
-│
-└── README.md
-
+## Overview
+Thindaam Kirana is a SaaS platform designed to digitize inventory, billing, and delivery operations for rural & semi-urban Kirana stores, warehouses, and darkstores. It supports multi-store management, central warehouse integration, real-time billing, and role-based employee access. The platform enables owners to track stock, sales, deliveries, and employees across locations in a unified dashboard.
 
 ---
 
-## 🚀 Features
-- Multi-store & warehouse/dark store support
-- Offline-first mobile app for rural usage
-- Role-based employee access control
-- Integrated billing & POS system
-- Real-time delivery tracking
-- Stock alerts & expiry management
-- Sales & performance analytics
+## Features
+
+### 1. Multi-Store Management
+- Add & manage multiple stores under one account.
+- Store-level dashboards with sales, stock, and delivery metrics.
+- Separate billing and inventory per store.
+- Centralized control for owners to monitor all stores.
+
+**Example:**
+- Store A (Village 1) → independent billing, delivery team, inventory.
+- Store B (Village 2) → independent operations but linked to central owner account.
 
 ---
 
-## 🛠 Tech Stack
-- **Backend:** NestJS, PostgreSQL, Prisma/TypeORM
-- **Web:** Next.js (SSR), Tailwind CSS
-- **Mobile:** React Native, Expo
-- **Shared:** TypeScript Monorepo with Yarn/NPM workspaces
-- **Deployment:** Docker, Kubernetes, Vercel
+### 2. Warehouse / Darkstore Integration
+- Central warehouse for bulk stock storage.
+- Automated stock transfers to stores based on demand & reorder levels.
+- Darkstore mode for fast delivery (no walk-in customers, only online orders).
+- Real-time stock sync between warehouse and stores.
+
+**Example:**
+- Warehouse in Town X supplies Store A and Store B.
+- Store A runs out of rice → auto stock request to Warehouse.
+- Warehouse dispatches stock → Store A inventory updates automatically.
 
 ---
 
-## 📦 Installation
+### 3. Billing System
+- POS billing for walk-in customers.
+- Online order billing (integrated with delivery module).
+- GST & non-GST billing support.
+- Barcode scanning for quick checkout.
+- Daily sales report generation.
+
+**Example:**
+- Walk-in customer buys 2kg sugar → cashier scans barcode → bill generated.
+- End of day → owner downloads daily sales CSV.
+
+---
+
+### 4. Role-Based Access
+- Owner: Full access to all modules.
+- Store Manager: Access to store-specific billing, inventory, and employee management.
+- Cashier: Billing-only access.
+- Warehouse Manager: Stock management & transfer control.
+- Delivery Staff: Order details & delivery tracking only.
+
+**Example:**
+- Owner sees all stores + warehouse.
+- Store Manager sees only their store.
+- Cashier cannot access stock transfer module.
+
+---
+
+### 5. Inventory & Stock Management
+- Add, edit, delete products with category mapping.
+- Stock alerts when items run low.
+- Batch & expiry date tracking for perishable goods.
+- Import/export inventory via Excel.
+
+---
+
+### 6. Delivery Management
+- Assign orders to delivery staff.
+- Track live delivery status.
+- Auto-routing for delivery efficiency.
+- Customer SMS/WhatsApp updates for order status.
+
+---
+
+### 7. Reports & Analytics
+- Daily/weekly/monthly sales reports.
+- Store performance comparison.
+- Warehouse dispatch and restocking trends.
+- Employee performance metrics.
+
+---
+
+## Tech Stack
+- **Frontend:** React.js / Next.js
+- **Backend:** Node.js / NestJS
+- **Database:** PostgreSQL
+- **Realtime:** WebSocket / Firebase
+- **Maps & Routing:** Mapbox / Google Maps
+- **Cloud:** AWS / GCP
+- **POS Hardware:** Barcode Scanner, Thermal Printer
+
+---
+
+## Installation
 ```bash
 # Clone repository
-git clone https://github.com/<your-username>/thindam-kirana.git
-cd thindam-kirana
+git clone https://github.com/your-repo/thindaam-kirana.git
+cd thindaam-kirana
 
 # Install dependencies
-npm install  # or yarn install
+npm install
 
-# Configure environment
+# Setup environment variables
 cp .env.example .env
 
-# Run backend (NestJS)
-cd apps/backend
-npm run start:dev
+# Run database migrations
+npm run migrate
 
-# Run web app (Next.js)
-cd ../web
+# Start server
 npm run dev
-
-# Run mobile app (React Native)
-cd ../mobile
-npm run start
-
-
-🤝 Contributing
-We welcome contributions!
-Please check the CONTRIBUTING.md for setup, coding standards, and PR guidelines.
-
-📜 License
-This project is licensed under the MIT License – see the LICENSE file for details.
-
-
----
-
-If you want, I can now add **shields.io badges and a project banner** so that your GitHub page looks like a polished open-source project. That will make it much more appealing for developers browsing GitHub.
-
